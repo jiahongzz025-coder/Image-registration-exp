@@ -1,0 +1,16 @@
+Dataset:
+balloons
+
+Representation:
+Selected bands
+
+
+Inliers: 48
+Total matches: 56
+Inlier ratio: 0.8571428571428571
+
+TABLE:
+| Scene    | Representation | Matches | Inliers | Inlier Ratio |
+| -------- | -------------- | ------- | ------- | ------------ |
+| balloons | PCA            | 2       | failed  | -            |
+| balloons | Selected Bands | 56      | 48      | 0.857        |

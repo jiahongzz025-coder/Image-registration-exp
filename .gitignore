@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
+.idea/
+.DS_Store

@@ -1,0 +1,4 @@
+method,fits,spearman_rho,high_ratio_fits,high_ratio_misses
+pseudo,217,-0.5110030731220988,63,2
+selected,213,-0.32569867437820516,61,8
+pca,131,-0.2503620011934141,4,2

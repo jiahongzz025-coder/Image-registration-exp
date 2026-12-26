@@ -30,9 +30,25 @@ Only the rotation sweep includes PCA. Across its five angles, pseudo-RGB yielded
 | Selected bands | 393.32 | 366.68 | 82.25% |
 | PCA | 66.44 | 50.82 | 64.55% |
 
-The [ten-scene summary](results/metrics/summary_results_10_scenes.csv) averages the [rotation trials](results/metrics/rotation_results.csv) across all angles. Each trial contributes equally. The inlier ratio measures the fraction of matches consistent with the fitted homography. Pixel-level alignment accuracy remains unmeasured.
+The [ten-scene summary](results/metrics/summary_results_10_scenes.csv) averages the [rotation trials](results/metrics/rotation_results.csv) across all angles. Each trial contributes equally. The inlier ratio measures the fraction of matches consistent with the fitted homography. A3 measures how closely the fitted transformation recovers a known warp.
 
-## Verify the archived results
+## A3 · Registration accuracy across 32 scenes
+
+How often does SIFT recover a known transformation within 3 pixels? Each representation faced the same 32 scenes and seven conditions. A trial passes when the mean error across the four image corners is at most 3 pixels. Failed fits count as misses.
+
+| Representation | Passes | Success rate |
+|---|---:|---:|
+| Pseudo-RGB | 182/224 | 81.25% |
+| Selected bands | 170/224 | 75.89% |
+| PCA | 74/224 | 33.04% |
+
+Pseudo-RGB recorded 12 more passes than selected bands, with equal pass counts on 23 of 32 scenes. A high inlier ratio alone could be misleading. Of 128 fits with at least 90% inliers, 12 missed the accuracy threshold.
+
+![Success rates by pixel threshold and transformation](results/a3_analysis/accuracy.png)
+
+See the [methods and reproduction instructions](docs/a3-registration-accuracy.md), [672 trials](results/a3_full/trials.csv), [benchmark runner](src/run_a3_full.py) and [geometry tests](src/test_a3.py).
+
+## Verify the archived A2 results
 
 From the repository root, run this with Python 3. It requires only the standard library and the checked-in CSVs.
 

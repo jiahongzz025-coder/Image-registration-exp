@@ -7,3 +7,10 @@ __pycache__/
 .env
 .idea/
 .DS_Store
+# Preliminary A3 experiments and local reference outputs
+/results/a3/
+/results/a3_reference32/
+/A3_my_results.zip
+/A3.md
+/A3_full.md
+/src/summarize_a3.py

@@ -2,6 +2,7 @@ numpy
 opencv-python
 Pillow
 scikit-learn
+scipy
 matplotlib
 pandas
 jupyterlab

@@ -48,6 +48,12 @@ Pseudo-RGB recorded 12 more passes than selected bands, with equal pass counts o
 
 See the [methods and reproduction instructions](docs/a3-registration-accuracy.md), [672 trials](results/a3_full/trials.csv), [benchmark runner](src/run_a3_full.py) and [geometry tests](src/test_a3.py).
 
+## A4 · Classical matching versus pretrained LightGlue
+
+On 224 pseudo-RGB image pairs, the RootSIFT ratio test and LightGlue each recovered 185 warps within 3 pixels. Each passed 11 pairs the other missed. The classical RootSIFT matcher took a median of 1.17 ms per pair on CPU, compared with 92.04 ms for LightGlue.
+
+See the [paired comparison and reproduction steps](docs/a4-lightglue.md) and [trial data](results/a4/trials.csv).
+
 ## Verify the archived A2 results
 
 From the repository root, run this with Python 3. It requires only the standard library and the checked-in CSVs.

@@ -42,3 +42,5 @@ For a new run, use the [A3 dataset layout](a3-registration-accuracy.md). Install
 The recorded CPU run used Python 3.12, PyTorch 2.16.0+cpu (two threads), torchvision 0.29.2+cpu, Kornia 0.10.0, OpenCV 5.1.0 (one thread), NumPy 2.3.5 and pandas 2.2.3. [LightGlue](https://github.com/cvg/LightGlue) is pinned in [requirements-a4.txt](../requirements-a4.txt). No model was trained on CAVE.
 
 Matching time includes input packing and result conversion for LightGlue. It excludes image loading, SIFT extraction, descriptor normalization, model loading and RANSAC. Timings come from a single run in fixed method order and depend on hardware.
+
+See [A4.1 device comparison](a41-device-comparison.md) for paired pruning and CUDA attention experiments.

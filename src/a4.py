@@ -102,7 +102,7 @@ def compare(left, right, T, size, model, device):
         )
 
 
-def run(root, scenes, model, device):
+def feature_pairs(root, scenes):
     for scene in scenes:
         folder = root / (scene + "_ms")
         if (folder / folder.name).is_dir():
@@ -115,9 +115,14 @@ def run(root, scenes, model, device):
         ref = extract(pseudo_rgb_representation(cube))
         for label, T in transforms(w, h):
             left = extract(cv2.warpPerspective(rgb, T, (w, h)))
-            for row in compare(left, ref, T, (w, h), model, device):
-                yield dict(scene=scene, condition=label, **row)
+            yield scene, label, left, ref, T, (w, h)
         print(scene, flush=True)
+
+
+def run(root, scenes, model, device):
+    for scene, label, left, ref, T, size in feature_pairs(root, scenes):
+        for row in compare(left, ref, T, size, model, device):
+            yield dict(scene=scene, condition=label, **row)
 
 
 @torch.inference_mode()

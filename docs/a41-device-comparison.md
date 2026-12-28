@@ -1,11 +1,55 @@
 # A4.1 · Why do CPU and CUDA match different points?
 
+On this laptop, **CPU point pruning made the largest difference to registration accuracy**. Enabling pruning changed the correspondence set on 200 of 224 pairs. It turned 15 misses into passes and five passes into misses. The GPU flash option changed 33 sets and gained two passes.
+
+## Results
+
+Each row covers the same 32 CAVE scenes and seven synthetic transformations. The experiment uses pseudo-RGB, a cap of 1,024 SIFT features per image and pretrained LightGlue. A pass requires a valid homography with mean corner error at most 3 pixels. Failed fits count as misses.
+
+| LightGlue configuration | Valid fits | Passes | Pass rate | Median matching time |
+|---|---:|---:|---:|---:|
+| CPU default | 222 | 185 | 82.59% | 58.60 ms |
+| CPU without pruning | 222 | 175 | 78.13% | 63.01 ms |
+| GPU without flash | 222 | 175 | 78.13% | 18.14 ms |
+| GPU default | 222 | 177 | 79.02% | 18.96 ms |
+
+![Latency and 3-pixel pass counts across four configurations](../results/a41_analysis/overview.png)
+
+**Default settings.** CPU passed 13 pairs that GPU missed, and GPU passed five that CPU missed. The difference was 3.57 percentage points in favour of CPU (95% interval 0.45 to 6.70). The defaults use different computational paths, so this comparison alone cannot isolate the effect of hardware.
+
+**Within each device.** Enabling CPU pruning increased the pass rate by 4.46 points (0.89 to 8.48). Enabling the GPU flash option increased it by 0.89 points (0.00 to 2.23). The observed difference between defaults equals 4.46 minus 0.89 points. The design does not estimate interactions between pruning and flash.
+
+**Comparing matching times at equal outputs.** With CPU pruning disabled and the GPU flash option off, the runner recorded zero differences in match indices, ordering, stopping layers or pass decisions across all 224 pairs. The GPU was faster on every pair. The ratio of median times was **3.47×** (2.72× to 4.88×), a 71.2% reduction. The comparison logs record set overlap and order flags rather than the raw indices. Agreement here does not guarantee identical floating-point scores.
+
+![All 224 pairs fall below the equal-time line](../results/a41_analysis/paired.png)
+
+Each dot represents one scene and transformation. Both axes use logarithmic scales. The [recorded environment](../results/a41/environment.txt) used an RTX 5060 Laptop GPU, Windows 11, PyTorch 2.9.1 and CUDA 12.8. CPU inference used two PyTorch threads. A4's earlier CPU benchmark ran in a different environment and used a different timing protocol.
+
+## Statistical analysis
+
+The [summary table](../results/a41_analysis/summary.csv) reports medians of per-pair median times. In the [six paired comparisons](../results/a41_analysis/paired.csv), the pass-rate gap is first minus second in percentage points. The time ratio divides the first median by the second. The analysis recomputes both statistics on 50,000 bootstrap samples of 32 scenes drawn with replacement, retaining all seven conditions and four configurations together (seed 42).
+
+The 95% intervals use the 2.5th and 97.5th percentiles. They describe sensitivity to scene composition under an exchangeable-scene assumption. They do not cover variation across laptops or sessions. Comparisons are exploratory and unadjusted. CAVE contains related scenes and these tests measure synthetic warp recovery.
+
+## Reproduce the report
+
+Run from the repository root with the base dependencies. The analysis uses the archived [896 trial rows](../results/a41/trials.csv) and [1,344 pairwise comparisons](../results/a41/differences.csv). No GPU, model weights or image downloads are needed.
+
+    python -m pip install -r requirements.txt
+    python src/test_analyze_a41.py
+    python src/analyze_a41.py --out results/a4_local/report41
+
+The script checks the full grid, repeated timings, match totals, threshold flags and paired outcomes. It writes two CSV files and two figures. All 896 rows had stable ordered matches across three timed repeats.
+
+## Run the benchmark on new hardware
+
 Use the [A4 environment and dataset](a4-lightglue.md) with a CUDA build of PyTorch. The default pilot uses the strawberries scene. The full run evaluates four settings on each of the same 224 image pairs.
 
     python src/a41.py --out results/a4_local/pilot41
     python src/a41.py --all --out results/a4_local/full41
+    python src/analyze_a41.py --input results/a4_local/full41 --out results/a4_local/new_report41
 
-Use --cpu-only for the two CPU settings. Each run writes trials.csv and differences.csv in the selected folder. Use separate output folders to preserve earlier runs.
+Use `--cpu-only` for the two CPU settings. The report script requires all four settings and all 32 scenes. Each run writes trials.csv and differences.csv in the selected folder. Use separate output folders to preserve earlier runs.
 
 | Comparison | Question |
 |---|---|

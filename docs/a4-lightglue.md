@@ -10,7 +10,7 @@
 
 LightGlue gained two passes over raw SIFT. The classical matcher achieved the same gain with RootSIFT normalization alone. Compared with the RootSIFT ratio test, LightGlue won four scenes, tied 25 and lost three. The paired 95% bootstrap interval for the success-rate difference ranged from −4.02 to +3.57 percentage points. The observed tie leaves room for differences in either direction.
 
-For this CPU workload, the RootSIFT ratio test is the practical choice given the matching times. GPU speed and real camera alignment remain untested.
+For this CPU workload, the RootSIFT ratio test is the practical choice given the matching times. A4.1 measures GPU performance in a separate laptop run. Real camera alignment remains untested.
 
 ## Protocol
 

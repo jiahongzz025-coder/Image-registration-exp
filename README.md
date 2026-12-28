@@ -54,6 +54,14 @@ On 224 pseudo-RGB image pairs, the RootSIFT ratio test and LightGlue each recove
 
 See the [paired comparison and reproduction steps](docs/a4-lightglue.md) and [trial data](results/a4/trials.csv).
 
+## A4.1 · LightGlue on CPU and an RTX 5060 Laptop GPU
+
+With CPU pruning disabled and the GPU flash option off, LightGlue returned the same ordered matches on **224 of 224 image pairs**. Median matching time fell from 63.01 to 18.14 ms, a **3.47× speedup**. Both configurations passed 175 pairs. With default settings, CPU passed 185 and GPU passed 177.
+
+![Median matching times and successful registrations by LightGlue setting](results/a41_analysis/overview.png)
+
+The timing covers matching and data transfers. SIFT extraction and RANSAC are excluded. See the [paired analysis and reproduction steps](docs/a41-device-comparison.md) for the device settings, uncertainty estimates and failure example.
+
 ## Verify the archived A2 results
 
 From the repository root, run this with Python 3. It requires only the standard library and the checked-in CSVs.

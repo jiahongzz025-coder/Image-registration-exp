@@ -48,6 +48,20 @@ Pseudo-RGB recorded 12 more passes than selected bands, with equal pass counts o
 
 See the [methods and reproduction instructions](docs/a3-registration-accuracy.md), [672 trials](results/a3_full/trials.csv), [benchmark runner](src/run_a3_full.py) and [geometry tests](src/test_a3.py).
 
+## A4 · Classical matching versus pretrained LightGlue
+
+On 224 pseudo-RGB image pairs, the RootSIFT ratio test and LightGlue each recovered 185 warps within 3 pixels. Each passed 11 pairs the other missed. The classical RootSIFT matcher took a median of 1.17 ms per pair on CPU, compared with 92.04 ms for LightGlue.
+
+See the [paired comparison and reproduction steps](docs/a4-lightglue.md) and [trial data](results/a4/trials.csv).
+
+## A4.1 · LightGlue on CPU and an RTX 5060 Laptop GPU
+
+With CPU pruning disabled and the GPU flash option off, LightGlue returned the same ordered matches on **224 of 224 image pairs**. Median matching time fell from 63.01 to 18.14 ms, a **3.47× speedup**. Both configurations passed 175 pairs. With default settings, CPU passed 185 and GPU passed 177.
+
+![Median matching times and successful registrations by LightGlue setting](results/a41_analysis/overview.png)
+
+The timing covers matching and data transfers. SIFT extraction and RANSAC are excluded. See the [paired analysis and reproduction steps](docs/a41-device-comparison.md) for the device settings, uncertainty estimates and failure example.
+
 ## Verify the archived A2 results
 
 From the repository root, run this with Python 3. It requires only the standard library and the checked-in CSVs.

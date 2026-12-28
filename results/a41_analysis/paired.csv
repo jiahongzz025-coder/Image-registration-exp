@@ -1,0 +1,7 @@
+first,second,changed,order_only,stop_changed,first_pass_only,second_pass_only,gap_pp,gap_low,gap_high,time_ratio,ratio_low,ratio_high,second_faster
+cpu_default,cpu_no_prune,200,0,8,15,5,4.464286,0.892857,8.482143,0.930047,0.873268,0.990146,26
+cpu_default,gpu_no_flash,200,0,8,15,5,4.464286,0.892857,8.482143,3.229647,2.637562,4.455061,224
+cpu_default,gpu_default,203,0,8,13,5,3.571429,0.446429,6.696429,3.090668,2.501605,4.674689,224
+cpu_no_prune,gpu_no_flash,0,0,0,0,0,0.000000,0.000000,0.000000,3.472565,2.717368,4.876368,224
+cpu_no_prune,gpu_default,33,0,2,0,2,-0.892857,-2.232143,0.000000,3.323133,2.571403,5.122809,224
+gpu_no_flash,gpu_default,33,0,2,0,2,-0.892857,-2.232143,0.000000,0.956968,0.938193,1.077970,66

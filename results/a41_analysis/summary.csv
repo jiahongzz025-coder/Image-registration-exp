@@ -1,0 +1,5 @@
+config,trials,fits,within1,within3,within5,median_ms,unstable
+cpu_default,224,222,116,185,197,58.600000,0
+cpu_no_prune,224,222,107,175,190,63.007600,0
+gpu_no_flash,224,222,107,175,190,18.144400,0
+gpu_default,224,222,110,177,191,18.960300,0
